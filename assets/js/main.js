@@ -1,10 +1,17 @@
 (function () {
   'use strict';
 
-  // 初始化粒子背景
-  var canvas = document.getElementById('heroCanvas');
+  // 初始化整页粒子背景
+  var canvas = document.getElementById('pageCanvas');
   if (canvas && typeof window.initParticleCanvas === 'function') {
-    window.initParticleCanvas(canvas);
+    window.initParticleCanvas(canvas, {
+      density: 11000,
+      minParticles: 65,
+      maxParticles: 170,
+      linkDistance: 125,
+      mouseDistance: 180,
+      speed: 0.4
+    });
   }
 
   // 初始化 Layui 导航

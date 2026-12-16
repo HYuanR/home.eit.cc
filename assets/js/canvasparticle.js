@@ -2,20 +2,21 @@
   'use strict';
 
   /**
-   * 初始化粒子连线背景
+   * 初始化整页粒子连线背景
    * 受 maccms.cn 的 canvasparticle.js 启发，增加 DPR 适配、鼠标坐标修正与响应式粒子数量。
+   * Canvas 固定铺满视口（pointer-events: none），鼠标交互监听在 window 上。
    */
   window.initParticleCanvas = function (canvas, options) {
     if (!canvas || !canvas.getContext) return function () {};
 
     var ctx = canvas.getContext('2d');
     var opts = Object.assign({
-      density: 9000,      // 每多少平方像素一个粒子
-      minParticles: 55,
-      maxParticles: 150,
-      linkDistance: 118,  // 粒子连线距离
-      mouseDistance: 170, // 鼠标连线距离
-      speed: 0.45
+      density: 11000,     // 每多少平方像素一个粒子
+      minParticles: 65,
+      maxParticles: 170,
+      linkDistance: 125,  // 粒子连线距离
+      mouseDistance: 180, // 鼠标连线距离
+      speed: 0.4
     }, options || {});
 
     var reduceMotion = window.matchMedia &&
@@ -150,8 +151,9 @@
 
     loop();
 
-    canvas.addEventListener('pointermove', onPointerMove);
-    canvas.addEventListener('pointerleave', onPointerLeave);
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    document.documentElement.addEventListener('mouseleave', onPointerLeave);
+    window.addEventListener('blur', onPointerLeave);
     window.addEventListener('resize', onWindowResize);
 
     document.addEventListener('visibilitychange', function () {
@@ -168,8 +170,9 @@
       running = false;
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', onWindowResize);
-      canvas.removeEventListener('pointermove', onPointerMove);
-      canvas.removeEventListener('pointerleave', onPointerLeave);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('blur', onPointerLeave);
+      document.documentElement.removeEventListener('mouseleave', onPointerLeave);
     };
   };
 })();
