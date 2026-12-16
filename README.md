@@ -1,6 +1,6 @@
 # home.eit.cc
 
-HYuanR 个人主页与站点导航，基于 **Layui 2.13.9**（最新稳定版）构建，托管于 GitHub Pages。
+易风个人主页与站点导航，基于 **Layui 2.13.9**（最新稳定版）构建，托管于 GitHub Pages。
 
 - 站点地址：<https://home.eit.cc/>
 - 仓库地址：<https://github.com/HYuanR/home.eit.cc>
